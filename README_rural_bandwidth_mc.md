@@ -125,7 +125,7 @@ python -m pip install numpy matplotlib
 ```
 
 
-## 8. Baseline Methods
+## 7. Baseline Methods
 
 ### Equal allocation
 
@@ -145,109 +145,14 @@ using its learned state-action values.
 
 All methods are evaluated on simulated test episodes.
 
-## 10. Performance Metrics
 
-  -----------------------------------------------------------------------
-  Metric                              Meaning
-  ----------------------------------- -----------------------------------
-  Throughput                          Total bandwidth actually used to
-                                      serve demand, in Mbps
-
-  Demand satisfaction                 Average fraction of each village's
-                                      demand that is served
-
-  Jain's fairness index               Fairness of demand satisfaction;
-                                      closer to 1 indicates greater
-                                      fairness
-
-  Bandwidth utilization               Fraction of gateway capacity
-                                      actually used
-
-  Unmet demand                        Requested bandwidth not served, in
-                                      Mbps
-
-  Estimated latency                   Simplified congestion-delay proxy
-  -----------------------------------------------------------------------
-
-**Metric limitation:** The program's latency value is not measured
-packet latency. It is a simple indicator calculated from unmet demand.
-The current simulation does not implement packet-level networking or
-calculate actual packet loss.
-
-## 11. Output Files
-
-  -----------------------------------------------------------------------
-  File                                Description
-  ----------------------------------- -----------------------------------
-  `training_rewards.csv`              Average reward per training episode
-
-  `policy_comparison.csv`             Test metrics for equal, fixed and
-                                      Monte Carlo policies
-
-  `01_training_rewards.png`           Monte Carlo learning curve
-
-  `02_throughput_comparison.png`      Throughput comparison
-
-  `03_satisfaction_comparison.png`    Demand-satisfaction comparison
-
-  `04_fairness_comparison.png`        Fairness comparison
-
-  `05_utilization_comparison.png`     Bandwidth-utilization comparison
-  -----------------------------------------------------------------------
-
-## 12. Research Considerations and Limitations
-
-This is an initial experimental model. Monte Carlo is not guaranteed to
-outperform the baselines.
-
-For a defensible research evaluation:
-
-1.  Use realistic rural network-demand data where available, or document
-    the assumptions used to generate synthetic demand.
-2.  Repeat experiments with multiple random seeds and report averages
-    and variability.
-3.  Compare all methods using identical test demand traces.
-4.  Test different reward weights and explain their effects.
-5.  Examine whether grouping continuous demand into low, medium and high
-    levels loses useful information.
-6.  Examine whether the candidate action set is sufficiently expressive.
-7.  Add real network measurements or packet-level simulation before
-    reporting actual latency, packet loss or reliability.
-8.  Enforce practical constraints such as minimum guaranteed bandwidth
-    and changing gateway capacity.
-
-The current environment assumes that all 100 Mbps can be allocated at
-each decision step. Actual throughput is limited by demand, so unused
-capacity is not forcibly consumed.
-
-## 13. Future Enhancements
-
+## 8. Future Enhancements
 -   Increase the number of villages.
 -   Use real rural broadband demand measurements.
--   Include minimum bandwidth guarantees for essential services.
--   Model link failures and changing gateway capacity.
--   Add packet-level simulation to measure real latency and packet loss.
--   Compare First-Visit Monte Carlo with Every-Visit Monte Carlo,
-    Q-learning and other suitable algorithms.
+-    Q-learning and other suitable algorithms.
 -   Develop a dashboard to visualize village demand and allocation
     decisions.
 
-## 14. Expected Research Contribution
 
-This project explores adaptive bandwidth allocation for rural digital
-infrastructure. It investigates whether a Monte Carlo Reinforcement
-Learning policy can balance demand satisfaction, fairness and bandwidth
-utilization better than simple allocation baselines.
-
-The effectiveness of the approach must be established through
-reproducible experiments and measured results.
-
-## 15. Project Details
-
--   **Project title:** Monte Carlo Reinforcement Learning-Based Adaptive
-    Bandwidth Allocation for Rural Digital Infrastructure
--   **Domain:** Digital Infrastructure, Reinforcement Learning and Rural
-    Broadband Networks
--   **Algorithm:** First-Visit Monte Carlo Control
 -   **Implementation:** Python
 -   **Project type:** Simulation-based research prototype
