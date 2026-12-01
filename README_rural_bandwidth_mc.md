@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-This project is a simulation-based Reinforcement Learning prototype that
+This project is a Reinforcement Learning prototype that
 learns how to allocate limited internet bandwidth among rural villages
 sharing a central internet gateway.
 
@@ -12,7 +12,6 @@ Changing hourly bandwidth demand. - 24 allocation decisions per
 simulated day. - First-Visit Monte Carlo Control with an epsilon-greedy
 policy. - Comparisons against equal and fixed bandwidth allocation.
 
-> This is a simulation. It does not connect to or control real routers.
 
 ## 2. Problem Statement
 
@@ -112,25 +111,8 @@ Here, (Q(s,a)) is the estimated value, (G) is the observed return, and
 The agent uses epsilon-greedy action selection during training to
 balance exploration and exploitation.
 
-## 6. Project Structure
 
-After running the program, the output directory is created:
-
-``` text
-rural-bandwidth-monte-carlo/
-├── rural_bandwidth_mc.py
-├── README.md
-└── mc_bandwidth_results/
-    ├── training_rewards.csv
-    ├── policy_comparison.csv
-    ├── 01_training_rewards.png
-    ├── 02_throughput_comparison.png
-    ├── 03_satisfaction_comparison.png
-    ├── 04_fairness_comparison.png
-    └── 05_utilization_comparison.png
-```
-
-## 7. Requirements
+## 6. Requirements
 
 -   Python 3.10 or later recommended.
 -   NumPy.
@@ -142,28 +124,8 @@ Install dependencies:
 python -m pip install numpy matplotlib
 ```
 
-## 8. How to Run
 
-1.  Download `rural_bandwidth_mc.py`.
-2.  Open its folder in VS Code or a terminal.
-3.  Install the dependencies:
-
-``` bash
-python -m pip install numpy matplotlib
-```
-
-4.  Run the program:
-
-``` bash
-python rural_bandwidth_mc.py
-```
-
-5.  View the printed evaluation results and the files saved in
-    `mc_bandwidth_results`.
-
-The simulation uses a fixed random seed for reproducibility.
-
-## 9. Baseline Methods
+## 8. Baseline Methods
 
 ### Equal allocation
 
